@@ -1,10 +1,11 @@
-name: Build ARISE APK
+
+name: Build ARISE 1.0
 
 on:
   workflow_dispatch:
   push:
     paths:
-      - '**.zip'
+      - 'ARISE-1.0-Android-Project.zip'
       - '.github/workflows/build.yml'
 
 jobs:
@@ -12,14 +13,12 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Extract project
+      - name: Extract ARISE
         run: |
-          mkdir project
-          unzip -q ARISE-Android-Studio-Project-v0.3.zip -d project
-          find project -name "settings.gradle*" 
+          unzip -q ARISE-1.0-Android-Project.zip -d project
 
       - name: Set up Java
         uses: actions/setup-java@v4
@@ -33,13 +32,11 @@ jobs:
           gradle-version: '8.9'
 
       - name: Build APK
-        run: |
-          PROJECT_DIR=$(dirname "$(find project -type f -name 'settings.gradle' -o -name 'settings.gradle.kts' | head -n 1)")
-          echo "Project directory: $PROJECT_DIR"
-          gradle -p "$PROJECT_DIR" assembleDebug
+        run: gradle -p project/arise10 assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: ARISE-APK
-          path: project/**/app/build/outputs/apk/debug/*.apk
+          name: ARISE-1.0-APK
+          path: project/arise10/app/build/outputs/apk/debug/*.apk
+          
