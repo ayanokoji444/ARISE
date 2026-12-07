@@ -18,7 +18,7 @@ jobs:
 
       - name: Extract ARISE
         run: |
-          unzip -q ARISE-1.0-Android-Project-FIXED.zip -d project
+          unzip -q ARISE-1.1-Visual-Rebuild.zip -d project
 
       - name: Add Firebase configuration
         run: |
