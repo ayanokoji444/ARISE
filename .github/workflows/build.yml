@@ -24,6 +24,26 @@ jobs:
         run: |
           cp google-services.json project/arise10/app/google-services.json
 
+      - name: Fix Java compatibility
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          p = Path("project/arise10/app/build.gradle.kts")
+          s = p.read_text()
+          s = s.replace("JavaVersion.VERSION_1_8", "JavaVersion.VERSION_17")
+
+          if "compileOptions" not in s:
+              s = re.sub(
+                  r"android\s*\{",
+                  'android {\n    compileOptions {\n        sourceCompatibility = JavaVersion.VERSION_17\n        targetCompatibility = JavaVersion.VERSION_17\n    }',
+                  s, count=1
+              )
+
+          p.write_text(s)
+          PY
+
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
