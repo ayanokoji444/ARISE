@@ -64,3 +64,4 @@ jobs:
           name: ARISE-1.0-APK
           path: project/arise10/app/build/outputs/apk/debug/*.apk
           
+          
